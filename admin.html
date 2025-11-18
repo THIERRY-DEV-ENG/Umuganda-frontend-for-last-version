@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin | Umuganda Tracker</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div class="flag-bar"></div>
+  <header>
+    <div class="logo">Umuganda <span>Tracker</span></div>
+    <button class="menu-btn" onclick="toggleMenu()">Menu</button>
+    <nav>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="upload.html">Submit Proof</a>
+      <a href="admin.html">Admin</a>
+      <a href="logout.html" id="logoutBtn">Logout</a>
+    </nav>
+  </header>
+
+  <div class="main-content">
+    <section class="admin-container">
+      <h2>Participation Overview</h2>
+      <div id="loading" style="text-align:center; padding:20px;">Loading...</div>
+      <table id="adminTable" style="display:none;">
+        <thead>
+          <tr><th>Name</th><th>Photos</th><th>Verified</th></tr>
+        </thead>
+        <tbody id="adminBody"></tbody>
+      </table>
+      <p id="noData" style="display:none; text-align:center; color:#666;">No users found.</p>
+    </section>
+  </div>
+
+  <footer>
+    <p>© 2025 Umuganda Tracker | Republic of Rwanda</p>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script>
+    const token = localStorage.getItem('token');
+    if (!token) window.location.href = 'login.html';
+
+    fetch('/api/admin', { headers: { 'Authorization': `Bearer ${token}` } })
+      .then(r => r.json())
+      .then(data => {
+        const tbody = document.getElementById('adminBody');
+        const table = document.getElementById('adminTable');
+        const loading = document.getElementById('loading');
+        const noData = document.getElementById('noData');
+
+        if (!data.users || data.users.length === 0) {
+          noData.style.display = 'block';
+          loading.style.display = 'none';
+          return;
+        }
+
+        data.users.forEach(u => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `<td>${u.name}</td><td>${u.photoCount}</td><td><span class="badge ${u.validated ? 'validated' : 'pending'}">${u.validated ? 'Yes' : 'No'}</span></td>`;
+          tbody.appendChild(tr);
+        });
+
+        loading.style.display = 'none';
+        table.style.display = 'table';
+      })
+      .catch(() => alert('Access denied or server error'));
+  </script>
+</body>
+</html>

@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Umuganda Tracker - Building Rwanda Together</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --blue: #00A1DE;
+            --yellow: #FAD201;
+            --green: #00A651;
+            --dark-blue: #0078A6;
+            --dark-green: #008A4B;
+            --light-bg: #f8f9fa;
+            --white: #ffffff;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Roboto', 'Arial', sans-serif;
+            margin: 0;
+            background: var(--light-bg);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            color: var(--text-dark);
+            font-size: 16px;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3 {
+            font-family: 'Montserrat', 'Roboto', sans-serif;
+            font-weight: 700;
+        }
+        
+        .header-bar {
+            height: 8px;
+            background: linear-gradient(to right, var(--blue) 33%, var(--yellow) 33%, var(--yellow) 66%, var(--green) 66%);
+        }
+        
+        header {
+            background: var(--white);
+            padding: 20px 5%;
+            text-align: left;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+        
+        header.scrolled {
+            padding: 15px 5%;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: var(--blue);
+            margin: 0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo span {
+            color: var(--green);
+        }
+        
+        .logo-icon {
+            margin-right: 10px;
+            font-size: 1.8rem;
+        }
+        
+        .menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            color: var(--blue);
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+        
+        .menu-btn:hover {
+            background: rgba(0, 161, 222, 0.1);
+        }
+        
+        nav {
+            display: flex;
+            align-items: center;
+        }
+        
+        nav a, nav .dropbtn {
+            text-decoration: none;
+            color: var(--text-dark);
+            padding: 10px 15px;
+            border-radius: 4px;
+            transition: var(--transition);
+            display: inline-block;
+            font-weight: 500;
+            margin: 0 5px;
+        }
+        
+        nav a:hover, nav .dropbtn:hover {
+            background: var(--blue);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        nav .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+        
+        nav .dropbtn {
+            cursor: pointer;
+        }
+        
+        nav .dropdown-content {
+            display: none;
+            position: absolute;
+            background: var(--white);
+            min-width: 180px;
+            box-shadow: var(--shadow);
+            z-index: 1;
+            border-radius: 4px;
+            overflow: hidden;
+            top: 100%;
+            left: 0;
+        }
+        
+        nav .dropdown-content a {
+            color: var(--text-dark);
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            transition: var(--transition);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        nav .dropdown-content a:last-child {
+            border-bottom: none;
+        }
+        
+        nav .dropdown-content a:hover {
+            background: var(--blue);
+            color: white;
+            padding-left: 20px;
+        }
+        
+        nav .dropdown:hover .dropdown-content {
+            display: block;
+        }
+        
+        .main-content {
+            flex: 1 0 auto;
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(0, 161, 222, 0.85), rgba(0, 166, 81, 0.85)), url('gallery/bigogwe.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            padding: 80px 5%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+        
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 14px 30px;
+            background: var(--white);
+            color: var(--blue);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            font-size: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: 0.5s;
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn-primary {
+            background: var(--yellow);
+            color: var(--text-dark);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn-primary:hover {
+            background: var(--white);
+            color: var(--text-dark);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--blue);
+        }
+        
+        .section {
+            padding: 80px 5%;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--blue);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--yellow);
+            border-radius: 2px;
+        }
+        
+        .section-title p {
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+        
+        .features {
+            background: var(--white);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .feature-card {
+            background: var(--white);
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-top: 4px solid var(--blue);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 161, 222, 0.05) 0%, rgba(0, 166, 81, 0.05) 100%);
+            z-index: 0;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--blue);
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+            transition: var(--transition);
+        }
+        
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1);
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .feature-card p {
+            color: var(--text-light);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .how-it-works {
+            background: var(--light-bg);
+        }
+        
+        .steps {
+            display: flex;
+            justify-content: space-between;
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .steps::before {
+            content: "";
+            position: absolute;
+            top: 40px;
+            left: 10%;
+            right: 10%;
+            height: 3px;
+            background: var(--blue);
+            z-index: 1;
+        }
+        
+        .step {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+            padding: 0 15px;
+        }
+        
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: var(--blue);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin: 0 auto 20px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .step-number::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(0);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+        
+        .step:hover .step-number::before {
+            transform: scale(1);
+        }
+        
+        .step:hover .step-number {
+            transform: scale(1.1);
+        }
+        
+        .step h3 {
+            margin-bottom: 15px;
+            color: var(--blue);
+        }
+        
+        .step p {
+            color: var(--text-light);
+        }
+        
+        .districts {
+            background: var(--white);
+        }
+        
+        .districts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .district-card {
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .district-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .district-img {
+            height: 180px;
+            background-size: cover;
+            background-position: center;
+            transition: var(--transition);
+        }
+        
+        .district-card:hover .district-img {
+            transform: scale(1.05);
+        }
+        
+        .district-content {
+            padding: 20px;
+        }
+        
+        .district-content h3 {
+            color: var(--blue);
+            margin-bottom: 10px;
+        }
+        
+        .district-content p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+        
+        .gallery-section {
+            background: var(--light-bg);
+        }
+        
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .gallery-item {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            height: 220px;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+            color: white;
+            padding: 20px;
+            transform: translateY(100%);
+            transition: var(--transition);
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+        
+        .stats-section {
+            background: linear-gradient(135deg, var(--blue) 0%, var(--green) 100%);
+            color: white;
+            padding: 60px 5%;
+            text-align: center;
+        }
+        
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .stat-item {
+            padding: 20px;
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .testimonials {
+            background: var(--white);
+        }
+        
+        .testimonials-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .testimonial {
+            background: var(--light-bg);
+            padding: 30px;
+            border-radius: 8px;
+            margin: 20px;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+        
+        .testimonial::before {
+            content: """;
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-size: 4rem;
+            color: var(--blue);
+            opacity: 0.2;
+            font-family: Georgia, serif;
+        }
+        
+        .testimonial-content {
+            font-style: italic;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+        
+        .author-info h4 {
+            margin-bottom: 5px;
+            color: var(--blue);
+        }
+        
+        .author-info p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+        
+        .testimonial-nav {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        .testimonial-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--text-light);
+            margin: 0 5px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .testimonial-dot.active {
+            background: var(--blue);
+            transform: scale(1.2);
+        }
+        
+        .government-support {
+            text-align: center;
+            padding: 40px 5%;
+            background: var(--blue);
+            color: white;
+        }
+        
+        .government-support p {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+        
+        .government-support a {
+            color: var(--yellow);
+            text-decoration: none;
+            font-weight: bold;
+            transition: var(--transition);
+        }
+        
+        .government-support a:hover {
+            text-decoration: underline;
+        }
+        
+        footer {
+            flex-shrink: 0;
+            background: var(--dark-blue);
+            color: white;
+            padding: 50px 5% 20px;
+            margin-top: auto;
+            width: 100%;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--yellow);
+        }
+        
+        .footer-column p, .footer-column a {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-column a:hover {
+            color: var(--yellow);
+            padding-left: 5px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        
+        .social-link:hover {
+            background: var(--yellow);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+        
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Floating animation */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .floating {
+            animation: float 5s ease-in-out infinite;
+        }
+        
+        /* Particle background */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+        
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            animation: float 10s infinite linear;
+        }
+        
+        /* Back to top button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--blue);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            opacity: 0;
+            visibility: hidden;
+            z-index: 999;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            background: var(--dark-blue);
+            transform: translateY(-5px);
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .steps {
+                flex-direction: column;
+                gap: 40px;
+            }
+            
+            .steps::before {
+                display: none;
+            }
+            
+            .step {
+                display: flex;
+                align-items: flex-start;
+                text-align: left;
+                padding: 0;
+            }
+            
+            .step-number {
+                margin: 0 20px 0 0;
+                flex-shrink: 0;
+            }
+            
+            .step-content {
+                flex: 1;
+            }
+            
+            .stats-container {
+                flex-direction: column;
+                gap: 30px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .menu-btn {
+                display: block;
+            }
+            
+            nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--white);
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+                text-align: left;
+                flex-direction: column;
+                padding: 20px;
+            }
+            
+            nav.active {
+                display: flex;
+            }
+            
+            nav a, nav .dropbtn {
+                width: 100%;
+                text-align: left;
+                padding: 15px;
+                margin: 5px 0;
+            }
+            
+            nav .dropdown {
+                width: 100%;
+            }
+            
+            nav .dropdown-content {
+                position: static;
+                width: 100%;
+                box-shadow: none;
+                margin-top: 5px;
+            }
+            
+            .hero {
+                min-height: 70vh;
+                padding: 60px 5%;
+                background-attachment: scroll;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                text-align: center;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero {
+                padding: 40px 5%;
+                min-height: 60vh;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .section {
+                padding: 60px 5%;
+            }
+            
+            .step {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .step-number {
+                margin: 0 auto 15px;
+            }
+            
+            .back-to-top {
+                bottom: 20px;
+                right: 20px;
+                width: 40px;
+                height: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header-bar"></div>
+    
+    <header id="main-header">
+        <h1 class="logo">
+            <span class="logo-icon"></span>
+            Umuganda <span>Tracker</span>
+        </h1>
+        <button class="menu-btn" onclick="toggleMenu()">☰</button>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <div class="dropdown">
+                <span class="dropbtn">Contact</span>
+                <div class="dropdown-content">
+                    <a href="login.html">Login</a>
+                    <a href="register.html">Signup</a>
+                    <a href="support.html">Support</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+    
+    <div class="main-content">
+        <section class="hero">
+            <div class="particles" id="particles"></div>
+            <div class="hero-content">
+                <h1>Building Rwanda Together Through Umuganda</h1>
+                <p>Track your community participation, submit proof of attendance, and earn certificates to contribute to national development.</p>
+                <div class="cta-buttons">
+                    <a href="register.html" class="btn btn-primary">Get Started</a>
+                    <a href="about.html" class="btn btn-secondary">Learn More</a>
+                </div>
+            </div>
+        </section>
+        
+        <section class="stats-section">
+            <div class="stats-container">
+                <div class="stat-item">
+                    <span class="stat-number" id="participants-count">0</span>
+                    <span class="stat-label">Active Participants</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="certificates-count">0</span>
+                    <span class="stat-label">Certificates Issued</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="districts-count">0</span>
+                    <span class="stat-label">Districts Covered</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="projects-count">0</span>
+                    <span class="stat-label">Community Projects</span>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section features">
+            <div class="section-title fade-in">
+                <h2>Why Use Umuganda Tracker?</h2>
+                <p>Our platform makes participating in Umuganda easier and more rewarding than ever before</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card fade-in">
+                    <div class="feature-icon"><i class="fas fa-mobile-alt"></i></div>
+                    <h3>Easy Participation Tracking</h3>
+                    <p>Simply submit photos with GPS verification to record your Umuganda participation.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon"><i class="fas fa-certificate"></i></div>
+                    <h3>Digital Certificates</h3>
+                    <p>Receive official digital certificates that validate your community contributions.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <h3>GPS Verification</h3>
+                    <p>Ensure authenticity with location-based verification of your participation.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Progress Monitoring</h3>
+                    <p>Track your participation history and see your impact on community development.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section how-it-works">
+            <div class="section-title fade-in">
+                <h2>How It Works</h2>
+                <p>Participating in Umuganda has never been easier with our simple four-step process</p>
+            </div>
+            <div class="steps">
+                <div class="step fade-in">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Register Your Account</h3>
+                        <p>Create your personal account with your basic information and select your district.</p>
+                    </div>
+                </div>
+                <div class="step fade-in">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Attend Umuganda</h3>
+                        <p>Join your community on the last Saturday of the month for collective work.</p>
+                    </div>
+                </div>
+                <div class="step fade-in">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Submit Proof</h3>
+                        <p>Take photos during the activity and submit them through our platform with GPS verification.</p>
+                    </div>
+                </div>
+                <div class="step fade-in">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Get Certificate</h3>
+                        <p>Download your official participation certificate to validate your contribution.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section districts">
+            <div class="section-title fade-in">
+                <h2>Available Districts</h2>
+                <p>Currently serving these districts in Kigali Province with plans to expand nationwide</p>
+            </div>
+            <div class="districts-grid">
+                <div class="district-card fade-in">
+                    <div class="district-img" style="background-image: url('assets/gallery/Gasabo.jpeg');"></div>
+                    <div class="district-content">
+                        <h3>Gasabo District</h3>
+                        <p>Home to Kigali's central business district and many residential areas.</p>
+                    </div>
+                </div>
+                <div class="district-card fade-in">
+                    <div class="district-img" style="background-image: url('assets/gallery/kicukiro.jpeg');"></div>
+                    <div class="district-content">
+                        <h3>Kicukiro District</h3>
+                        <p>Known for its growing residential communities and commercial centers.</p>
+                    </div>
+                </div>
+                <div class="district-card fade-in">
+                    <div class="district-img" style="background-image: url('assets/gallery/Nyarugenge.jpeg');"></div>
+                    <div class="district-content">
+                        <h3>Nyarugenge District</h3>
+                        <p>The historic heart of Kigali with important government institutions.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section testimonials">
+            <div class="section-title fade-in">
+                <h2>What Participants Say</h2>
+                <p>Hear from community members who are using Umuganda Tracker</p>
+            </div>
+            <div class="testimonials-container">
+                <div class="testimonial fade-in">
+                    <div class="testimonial-content">
+                        "Umuganda Tracker has made it so easy to document my community service. The digital certificate is a great addition that I can share with potential employers."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">AA</div>
+                        <div class="author-info">
+                            <h4>Ali Abakar Mahamat</h4>
+                            <p>Gasabo District Resident</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-nav">
+                    <div class="testimonial-dot active"></div>
+                    <div class="testimonial-dot"></div>
+                    <div class="testimonial-dot"></div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section gallery-section">
+            <div class="section-title fade-in">
+                <h2>Umuganda in Action</h2>
+                <p>See how communities across Rwanda are working together to build a better nation</p>
+            </div>
+            <div class="gallery">
+                <div class="gallery-item fade-in">
+                    <img src="assets/gallery/1.jpeg" alt="Community Cleanup">
+                    <div class="gallery-overlay">
+                        <h3>Community Cleanup</h3>
+                        <p>Residents working together to keep neighborhoods clean</p>
+                    </div>
+                </div>
+                <div class="gallery-item fade-in">
+                    <img src="assets/gallery/2.jpeg" alt="Road Construction">
+                    <div class="gallery-overlay">
+                        <h3>Infrastructure Development</h3>
+                        <p>Building and maintaining community infrastructure</p>
+                    </div>
+                </div>
+                <div class="gallery-item fade-in">
+                    <img src="assets/gallery/Treeplanting.jpeg" alt="Tree Planting">
+                    <div class="gallery-overlay">
+                        <h3>Environmental Conservation</h3>
+                        <p>Planting trees and preserving natural resources</p>
+                    </div>
+                </div>
+                <div class="gallery-item fade-in">
+                    <img src="assets/gallery/Community.jpeg" alt="Community Meeting">
+                    <div class="gallery-overlay">
+                        <h3>Community Planning</h3>
+                        <p>Discussing development priorities and projects</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="government-support">
+            <p>Supported by the <a href="https://www.minaloc.gov.rw/" target="_blank">Rwanda Ministry of Local Government</a></p>
+            <p>Official Partner in Community Development Initiatives</p>
+        </section>
+    </div>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Umuganda Tracker</h3>
+                <p>Digitizing community participation tracking to build a stronger Rwanda together through technology and collaboration.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="about.html">About Umuganda</a>
+                <a href="login.html">Login</a>
+                <a href="register.html">Register</a>
+            </div>
+            <div class="footer-column">
+                <h3>Support</h3>
+                <a href="support.html">Help Center</a>
+                <a href="support.html">Contact Us</a>
+                <a href="support.html">FAQ</a>
+            </div>
+            <div class="footer-column">
+                <h3>Contact Info</h3>
+                <p>Adventist University of Central Africa</p>
+                <p>Kigali, Rwanda</p>
+                <p>Email: info@umugandatracker.rw</p>
+                <p>Phone: +250 788 123 456</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>© 2025 Umuganda Tracker | Republic of Rwanda | Developed by NISHIMWE Thierry</p>
+        </div>
+    </footer>
+
+    <div class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <script>
+        // Toggle mobile menu
+        function toggleMenu() {
+            document.querySelector('nav').classList.toggle('active');
+        }
+
+        // Scroll animations
+        function checkVisibility() {
+            const elements = document.querySelectorAll('.fade-in');
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('visible');
+                }
+            });
+            
+            // Back to top button visibility
+            const backToTop = document.getElementById('backToTop');
+            if (window.pageYOffset > 300) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+            
+            // Header shadow on scroll
+            const header = document.getElementById('main-header');
+            if (window.pageYOffset > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        }
+
+        // Initial check and scroll listener
+        window.addEventListener('load', checkVisibility);
+        window.addEventListener('scroll', checkVisibility);
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const nav = document.querySelector('nav');
+            const menuBtn = document.querySelector('.menu-btn');
+            if (!nav.contains(event.target) && !menuBtn.contains(event.target) && nav.classList.contains('active')) {
+                nav.classList.remove('active');
+            }
+        });
+
+        // Back to top functionality
+        document.getElementById('backToTop').addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Animated counter for stats
+        function animateCounter(element, target, duration) {
+            let start = 0;
+            const increment = target / (duration / 16);
+            const timer = setInterval(() => {
+                start += increment;
+                if (start >= target) {
+                    element.textContent = target;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(start);
+                }
+            }, 16);
+        }
+
+        // Initialize counters when stats section is visible
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounter(document.getElementById('participants-count'), 12500, 2000);
+                    animateCounter(document.getElementById('certificates-count'), 8900, 2000);
+                    animateCounter(document.getElementById('districts-count'), 3, 1000);
+                    animateCounter(document.getElementById('projects-count'), 450, 2000);
+                    observer.unobserve(entry.target);
+                }
+            });
+        });
+
+        observer.observe(document.querySelector('.stats-section'));
+
+        // Create floating particles in hero section
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 15;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Random size and position
+                const size = Math.random() * 10 + 5;
+                const posX = Math.random() * 100;
+                const posY = Math.random() * 100;
+                const delay = Math.random() * 5;
+                const duration = Math.random() * 10 + 10;
+                
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${posX}%`;
+                particle.style.top = `${posY}%`;
+                particle.style.animationDelay = `${delay}s`;
+                particle.style.animationDuration = `${duration}s`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Initialize particles
+        createParticles();
+
+        // Testimonial slider
+        const testimonialDots = document.querySelectorAll('.testimonial-dot');
+        testimonialDots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                // Remove active class from all dots
+                testimonialDots.forEach(d => d.classList.remove('active'));
+                // Add active class to clicked dot
+                dot.classList.add('active');
+                // In a real implementation, you would change the testimonial content here
+            });
+        });
+
+        // Add floating animation to some elements
+        document.addEventListener('DOMContentLoaded', function() {
+            const featureIcons = document.querySelectorAll('.feature-icon');
+            featureIcons.forEach(icon => {
+                if (Math.random() > 0.5) {
+                    icon.classList.add('floating');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

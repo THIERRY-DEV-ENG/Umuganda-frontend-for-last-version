@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Logout | Umuganda Tracker</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div class="flag-bar"></div>
+  <header>
+    <div class="logo">Umuganda <span>Tracker</span></div>
+    <button class="menu-btn" onclick="toggleMenu()">Menu</button>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="logout.html" id="logoutBtn">Logout</a>
+    </nav>
+  </header>
+
+  <div class="main-content">
+    <section class="welcome" style="text-align:center; padding:60px 20px;">
+      <h1>Logging you out...</h1>
+      <p>You will be redirected to the home page.</p>
+    </section>
+  </div>
+
+  <footer>
+    <p>© 2025 Umuganda Tracker | Republic of Rwanda</p>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => { logout(); }, 1000);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Submit Proof | Umuganda Tracker</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div class="flag-bar"></div>
+  <header>
+    <div class="logo">Umuganda <span>Tracker</span></div>
+    <button class="menu-btn" onclick="toggleMenu()">Menu</button>
+    <nav>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="upload.html">Submit Proof</a>
+      <a href="logout.html" id="logoutBtn">Logout</a>
+    </nav>
+  </header>
+
+  <div class="main-content">
+    <section class="upload-container">
+      <h2>Submit Umuganda Proof</h2>
+      <p>Take <strong>2 photos</strong> at least <strong>30 minutes apart</strong> with GPS.</p>
+
+      <div id="camera-container">
+        <video id="camera" autoplay playsinline></video>
+        <canvas id="canvas" style="display:none;"></canvas>
+      </div>
+
+      <button id="captureBtn" class="get-started">Capture Photo</button>
+      <p id="status" style="margin:15px 0; color:#333;"></p>
+
+      <div id="photos-preview" style="display:flex; gap:20px; margin:20px 0; flex-wrap:wrap;">
+        <div class="photo-slot">
+          <p>Photo 1</p>
+          <img id="photo1" style="max-width:200px; border-radius:8px; display:none;">
+          <p id="time1" style="font-size:0.9rem; color:#666;"></p>
+        </div>
+        <div class="photo-slot">
+          <p>Photo 2</p>
+          <img id="photo2" style="max-width:200px; border-radius:8px; display:none;">
+          <p id="time2" style="font-size:0.9rem; color:#666;"></p>
+        </div>
+      </div>
+
+      <button id="submitBtn" class="get-started" style="display:none;">Submit Proof</button>
+      <div id="error-message" style="color:#EF3340; margin-top:15px; display:none;"></div>
+    </section>
+  </div>
+
+  <footer>
+    <p>© 2025 Umuganda Tracker | Republic of Rwanda</p>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/upload.js"></script>
+</body>
+</html>

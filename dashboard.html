@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard | Umuganda Tracker</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div class="flag-bar"></div>
+  <header>
+    <div class="logo">Umuganda <span>Tracker</span></div>
+    <button class="menu-btn" onclick="toggleMenu()">Menu</button>
+    <nav>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="upload.html">Submit Proof</a>
+      <a href="logout.html" id="logoutBtn">Logout</a>
+    </nav>
+  </header>
+
+  <div class="main-content">
+    <section class="dashboard-container">
+      <h2>Welcome, <span id="userName"></span>!</h2>
+
+      <div class="stats-grid">
+        <div class="card">
+          <h3>Your Participation</h3>
+          <p>Photos Submitted: <strong id="photoCount">0</strong>/2</p>
+          <p>Status: <span id="statusBadge">Not Started</span></p>
+        </div>
+      </div>
+
+      <div id="actionArea">
+        <a href="upload.html" id="uploadBtn" class="btn btn-yellow">Take Photos</a>
+        <button id="downloadCertBtn" class="btn btn-blue" style="display:none;">Download Certificate</button>
+        <p id="message"></p>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <p>© 2025 Umuganda Tracker | Republic of Rwanda</p>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/certificate.js"></script>
+  <script>
+    const token = localStorage.getItem('token');
+    if (!token) window.location.href = 'login.html';
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      const user = JSON.parse(localStorage.getItem('user') || '{}');
+      document.getElementById('userName').textContent = user.name || 'User';
+
+      const res = await fetch('/api/dashboard', { headers: { 'Authorization': `Bearer ${token}` } });
+      const data = await res.json();
+
+      if (res.ok) {
+        document.getElementById('photoCount').textContent = data.photoCount;
+        const status = document.getElementById('statusBadge');
+        const msg = document.getElementById('message');
+        const uploadBtn = document.getElementById('uploadBtn');
+        const certBtn = document.getElementById('downloadCertBtn');
+
+        if (data.photoCount >= 2 && data.validated) {
+          status.textContent = 'Validated'; status.style.color = 'var(--green)';
+          msg.textContent = 'Congratulations! Your participation is verified.'; msg.style.color = 'var(--green)';
+          uploadBtn.style.display = 'none'; certBtn.style.display = 'inline-block';
+        } else if (data.photoCount > 0) {
+          status.textContent = 'In Progress'; status.style.color = 'orange';
+          msg.textContent = 'Submit 2 photos 30 minutes apart.';
+        } else {
+          status.textContent = 'Not Started'; status.style.color = '#999';
+          msg.textContent = 'Start by submitting your proof.';
+        }
+      }
+    });
+  </script>
+</body>
+</html>

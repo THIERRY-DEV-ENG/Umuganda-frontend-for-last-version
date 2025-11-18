@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Umuganda Tracker</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <div class="flag-bar"></div>
+    <header>
+        <div class="logo">Umuganda <span>Tracker</span></div>
+        <button class="menu-btn" onclick="toggleMenu()">Menu</button>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+        </nav>
+    </header>
+
+    <div class="login-container">
+        <h2>Login</h2>
+        <div id="error-message" style="display: none;"></div>
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" placeholder="+25078XXXXXXX" required>
+            </div>
+            <div class="form-group">
+                <label for="national_id">National ID</label>
+                <input type="text" id="national_id" placeholder="12005XXXXXXXXXX" required>
+            </div>
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" required>
+            </div>
+            <button type="submit">Login</button>
+        </form>
+        <div class="link">New user? <a href="register.html">Register here</a></div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/auth.js"></script>
+</body>
+</html>

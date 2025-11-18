@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register | Umuganda Tracker</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div class="flag-bar"></div>
+  <header>
+    <div class="logo">Umuganda <span>Tracker</span></div>
+    <button class="menu-btn" onclick="toggleMenu()">Menu</button>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="login.html">Login</a>
+      <a href="register.html">Register</a>
+    </nav>
+  </header>
+
+  <div class="main-content">
+    <section class="register-container">
+      <h2>Create Account</h2>
+      <div id="error-message" style="display:none;"></div>
+      <form id="registerForm">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" required />
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" placeholder="+25078XXXXXXX" required />
+        </div>
+        <div class="form-group">
+          <label for="national_id">National ID</label>
+          <input type="text" id="national_id" placeholder="12005XXXXXXXXXX" required />
+        </div>
+        <div class="form-group">
+          <label for="zone">Sector</label>
+          <select id="zone" required>
+            <option value="">Select Sector</option>
+            <option value="Gasabo">Gasabo</option>
+            <option value="Kicukiro">Kicukiro</option>
+            <option value="Nyarugenge">Nyarugenge</option>
+          </select>
+        </div>
+        <button type="submit">Register</button>
+      </form>
+      <div class="link">Have account? <a href="login.html">Login here</a></div>
+    </section>
+  </div>
+
+  <footer>
+    <p>© 2025 Umuganda Tracker | Republic of Rwanda</p>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    document.getElementById('registerForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const national_id = document.getElementById('national_id').value.trim();
+      const zone = document.getElementById('zone').value;
+      const error = document.getElementById('error-message');
+
+      const res = await fetch('/api/auth/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, phone, national_id, zone })
+      });
+      const data = await res.json();
+
+      if (res.ok) {
+        localStorage.setItem('token', data.token);
+        localStorage.setItem('user', JSON.stringify(data.user));
+        window.location.href = 'dashboard.html';
+      } else {
+        error.textContent = data.msg;
+        error.style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>
